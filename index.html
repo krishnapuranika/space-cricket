@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Space cricket tables</title>
+<meta name="claude:search" content="A times tables game with a space cricket theme. The player types answers on a number pad to hit runs off an alien bowler, in untimed nets practice, a 60-second power play or a fixed-length test. Tables go up to 30 by 30, weak facts come up more often, and a progress grid shows which facts are solid, slow or wrong. Also called a multiplication quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#052a30">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--sky:#052a30;--sky2:#17767a;--ground:#e8785a;--cream:#fff3dc;--ink:#08272c;--sun:#ffd257;--red:#b92d26}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:500 17px/1.4 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,6vw,50px);line-height:1;font-weight:800}h2{font-size:23px;line-height:1.2;font-weight:800}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:46px;border:0;border-radius:14px;background:var(--cream);font-weight:700;padding:8px 16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wrap{padding:22px max(18px,4vw) 36px;display:grid;gap:22px;align-content:start;max-width:900px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app" data-view="home">
+<style>
+#scene{position:relative;background:var(--sky);height:clamp(270px,42vh,440px);overflow:hidden;color:var(--cream)}
+#scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#title{position:absolute;top:16px;left:18px;right:18px}
+[data-view=progress] #scene,[data-view=result] #scene{display:none}
+[data-view=play]{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--sky)}
+[data-view=play] #scene{height:auto}
+@media(orientation:landscape) and (min-width:640px){
+ [data-view=home],[data-view=play]{height:100vh;height:100dvh;display:grid;grid-template:minmax(0,1fr)/1.15fr 1fr}
+ [data-view=home] #scene{height:auto}[data-view=home] #home{overflow-y:auto}
+}
+#board{position:absolute;inset:0 0 auto;padding:10px 14px;display:grid;gap:6px}
+#hud{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+#hud button{background:#ffffff24;color:var(--cream);min-height:44px}
+#q{justify-self:center;background:var(--cream);color:var(--ink);border-radius:16px;padding:4px 22px;font-weight:800;font-size:clamp(34px,9vw,60px);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(orientation:landscape){#q{font-size:clamp(30px,5vw,60px)}}
+#ans{display:inline-block;min-width:2.1ch;border-bottom:5px solid var(--red);text-align:center;height:1.1em;line-height:1.15em}
+#say{justify-self:center;font-weight:800;font-size:24px;min-height:1.4em;text-shadow:0 2px 0 var(--sky)}
+#clock{height:8px;border-radius:9px;background:#ffffff2e}#clock i{display:block;height:100%;border-radius:9px;background:var(--sun)}
+</style>
+<section id="scene">
+<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="gs" x2="0" y2="1"><stop stop-color="#052a30"/><stop offset="1" stop-color="#17767a"/></linearGradient>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0a6"/><stop offset="1" stop-color="#f0987a"/></linearGradient>
+<clipPath id="cp"><circle cx="560" cy="170" r="74"/></clipPath></defs>
+<rect y="-600" width="800" height="600" fill="#052a30"/><rect width="800" height="420" fill="url(#gs)"/>
+<g id="stars" fill="#fff3dc"></g>
+<path d="M452 206a114 24 -18 0 1 216-72" fill="none" stroke="#ffd257" stroke-width="9" opacity=".6"/>
+<circle cx="560" cy="170" r="74" fill="url(#gp)"/>
+<g clip-path="url(#cp)"><path d="M480 150q70 26 160-14v20q-80 40-160 14z" fill="#fff3dc" opacity=".45"/><path d="M600 90a84 84 0 0 1-60 160h120V90z" fill="#8f3a3f" opacity=".35"/></g>
+<path d="M452 206c-8 30 224-40 216-72" fill="none" stroke="#ffd257" stroke-width="9" stroke-linecap="round"/>
+<path d="M0 372q70-60 150-26t140-14 160 18 150-20 200 30v90H0z" fill="#2b8a86"/>
+<g fill="#0c4a50"><path d="M138 398V250h8v148zM654 398V250h8v148z"/><rect x="112" y="226" width="60" height="30" rx="5"/><rect x="628" y="226" width="60" height="30" rx="5"/></g>
+<g fill="#fff3dc"><circle cx="126" cy="241" r="7"/><circle cx="142" cy="241" r="7"/><circle cx="158" cy="241" r="7"/><circle cx="642" cy="241" r="7"/><circle cx="658" cy="241" r="7"/><circle cx="674" cy="241" r="7"/></g>
+<path d="M0 392q400-30 800 0v108H0z" fill="#e8785a"/>
+<path d="M0 392q400-30 800 0v12q-400-30-800 0z" fill="#ffb08d"/>
+<g fill="#c9573f"><ellipse cx="90" cy="450" rx="48" ry="10"/><ellipse cx="720" cy="440" rx="40" ry="8"/><ellipse cx="410" cy="410" rx="26" ry="5"/></g>
+<path d="M190 440h420l34 42H156z" fill="#f7cf9d"/><path d="M262 440h6l-14 42h-7zM526 440h6l14 42h-7z" fill="#fff"/>
+<g transform="translate(228 462)" id="wk"><g fill="#fff3dc" stroke="#08272c" stroke-width="2"><rect class="st" x="-14" y="-74" width="7" height="74" rx="3"/><rect class="st" x="-3" y="-74" width="7" height="74" rx="3"/><rect class="st" x="8" y="-74" width="7" height="74" rx="3"/></g></g>
+<ellipse cx="300" cy="464" rx="54" ry="8" fill="#a8432f" opacity=".5"/><ellipse cx="540" cy="464" rx="42" ry="7" fill="#a8432f" opacity=".5"/>
+<g transform="translate(296 462)">
+<rect x="-50" y="-108" width="28" height="56" rx="10" fill="#9fc4c2"/>
+<rect x="-26" y="-54" width="22" height="50" rx="8" fill="#cfe0dc"/><rect x="4" y="-54" width="22" height="50" rx="8" fill="#fff"/>
+<path d="M-28-46h26v32h-26zM3-46h26v32H3z" fill="#fff3dc" stroke="#9fc4c2" stroke-width="3"/>
+<rect x="-30" y="-10" width="32" height="12" rx="6" fill="#b92d26"/><rect x="2" y="-10" width="34" height="12" rx="6" fill="#b92d26"/>
+<rect x="-32" y="-108" width="64" height="62" rx="18" fill="#fff"/><path d="M-32-90q0-18 18-18h6q-10 40 4 62h-10q-18 0-18-18z" fill="#cfe0dc"/>
+<path d="M-32-70h64v10h-64z" fill="#b92d26"/>
+<circle cx="4" cy="-138" r="38" fill="#fff"/><path d="M-22-110a38 38 0 0 1 4-60q-12 34 14 69z" fill="#cfe0dc"/>
+<rect x="-6" y="-160" width="46" height="40" rx="18" fill="#08272c"/><path d="M4-152q12-6 24-1" stroke="#7fd6d0" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M8-128h34M8-120h30" stroke="#ffd257" stroke-width="3"/>
+<g id="bat"><path d="M40-60l7-3 24 58q1 6-6 9t-11-2L30-52z" fill="#e6b56c" stroke="#8a5423" stroke-width="2"/><path d="M28-86l14 34" stroke="#b92d26" stroke-width="8" stroke-linecap="round"/><path d="M4-90q18 0 30 16" stroke="#fff" stroke-width="17" stroke-linecap="round" fill="none"/><circle cx="35" cy="-70" r="10" fill="#b92d26"/></g></g>
+<g transform="translate(540 462)" id="al"><g fill="none" stroke="#d98aa0" stroke-width="9" stroke-linecap="round"><path d="M-14-24q-2 14-12 22M12-24q2 14 14 22"/><path d="M-10-104q-6-22-20-24M12-104q6-22 20-24" stroke-width="5"/><path d="M28-56q18 4 20 22"/></g>
+<circle cx="-31" cy="-129" r="7" fill="#ffd257"/><circle cx="33" cy="-129" r="7" fill="#ffd257"/>
+<path d="M0-112c30 0 38 28 38 52S24-16 0-16-38-36-38-60-30-112 0-112z" fill="#f7b7c5"/><path d="M12-111c22 6 26 30 26 51S24-16 0-16q-10 0-18-4c50 0 48-60 30-91z" fill="#d98aa0"/>
+<circle cx="-8" cy="-76" r="19" fill="#fff"/><circle cx="-14" cy="-75" r="9" fill="#08272c"/><circle cx="-17" cy="-79" r="3" fill="#fff"/><path d="M-22-44q12 12 26 0" stroke="#08272c" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path id="arm" d="M-28-62q-22-6-26-24" stroke="#f7b7c5" stroke-width="10" stroke-linecap="round" fill="none"/></g>
+<g id="ball" style="transform:translate(484px,370px)"><circle r="11" fill="#fff" stroke="#08272c" stroke-width="2"/><path d="M-3-10q7 10 0 20M3-10q7 10 0 20" stroke="#b92d26" stroke-width="2" fill="none"/></g>
+</svg>
+<h1 id="title">Space cricket tables</h1>
+<div id="board" hidden>
+<div id="hud"><button id="quit">Finish</button><span id="score" aria-live="off"></span><span id="left"></span></div>
+<div id="clock" hidden><i></i></div>
+<div id="q"><span id="sum"></span> = <span id="ans"></span></div>
+<div id="say" role="status"></div></div>
+</section>
+
+<style>
+#modes{display:grid;gap:10px}
+#modes button{display:grid;text-align:left;padding:12px 18px;border-radius:18px;font-size:21px;line-height:1.25;box-shadow:0 5px 0 #a8432f}
+#modes small{font-size:15px;font-weight:500}#modes button:nth-child(2){background:var(--sun)}
+.chip{min-width:46px;padding:6px 12px;background:#ffffff59}.chip[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+#custom{width:84px;height:46px;border:0;border-radius:14px;background:var(--cream);text-align:center;font-weight:700}
+.grp{display:grid;gap:8px}.grp>label,.grp>b{font-weight:700}
+#tot{font-weight:700}
+</style>
+<main id="home" class="wrap">
+<p id="tot"></p>
+<div id="modes"><button data-m="nets">Nets<small>Practice with no clock. Tricky ones come back more often.</small></button><button data-m="power">Power play<small id="pb">60 seconds. Faster answers score more runs.</small></button><button data-m="test">Test match<small id="tl"></small></button></div>
+<div class="grp"><b>Biggest table</b><div class="row" id="maxes"></div></div>
+<div class="grp"><b>Which tables</b><div class="row" id="tabs"></div><span id="count"></span></div>
+<div class="grp"><b>Test match length</b><div class="row" id="lens"></div></div>
+<div class="row"><button id="toProg">See progress</button><button id="snd"></button></div>
+<p id="nosave" hidden>This browser isn't allowing saved data, so progress will be lost when the page closes. Copy the progress code before you leave.</p>
+</main>
+
+<style>
+#pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px max(12px,3vw) max(14px,env(safe-area-inset-bottom,0px));width:100%;max-width:620px;margin:auto;background:var(--sky)}
+#pad button{font-size:28px;min-height:clamp(46px,8.6vh,82px);background:#17606a;color:var(--cream);user-select:none}
+#pad #go{background:var(--sun);color:var(--ink)}#pad #del{background:#0d4249;font-size:20px}
+@media(orientation:landscape) and (min-width:640px){#pad button{min-height:min(19vh,130px);font-size:clamp(24px,4vw,40px)}}
+</style>
+<main id="pad" hidden></main>
+
+<style>
+#big{font-size:76px;line-height:1;font-weight:800}
+.star{width:52px;height:52px;fill:#c9573f}.star.on{fill:var(--sun)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:0;margin:0;list-style:none}
+.list li{background:var(--cream);border-radius:12px;padding:8px 12px;font-weight:700}.list small{display:block;font-weight:500;font-size:14px}
+</style>
+<main id="result" class="wrap" hidden><h2 id="rt"></h2><div><div id="big"></div><p id="rs"></p></div><div class="row" id="rst"></div><div class="grp" id="missBox"><h2>Ones to look at again</h2><ul class="list" id="miss"></ul></div>
+<div class="row"><button id="again" style="background:var(--sun)">Play again</button><button id="home2">Home</button></div></main>
+
+<style>
+#heat{display:grid;gap:2px;max-width:640px;font-size:clamp(9px,2.2vw,13px);line-height:1}
+#heat span{display:grid;place-items:center;font-weight:700}
+#heat button{min-height:0;padding:0;aspect-ratio:1;border-radius:3px;background:#ffffff40}
+#heat .solid,.k.solid{background:#0f6468}#heat .slow,.k.slow{background:var(--sun)}#heat .weak,.k.weak{background:#8c1712}
+.k{width:18px;height:18px;border-radius:4px;background:#ffffff40;display:inline-block;vertical-align:-3px;margin-right:6px}
+#key span{margin-right:12px;white-space:nowrap}
+textarea{width:100%;height:84px;border:0;border-radius:14px;padding:10px;background:var(--cream);font:14px/1.4 monospace}
+</style>
+<main id="progress" class="wrap" hidden>
+<div class="row" style="justify-content:space-between"><h1>Progress</h1><button id="home3">Home</button></div>
+<div class="grp"><div id="key"></div><p id="detail">Tap a square to see how that fact is going.</p><div id="heat"></div></div>
+<div class="grp" id="hardBox"><h2>Hardest facts right now</h2><ul class="list" id="hard"></ul><div><button id="drill" style="background:var(--sun)">Practise these in the nets</button></div></div>
+<div class="grp"><h2>Recent games</h2><ul class="list" id="log"></ul></div>
+<div class="grp"><h2>How the grid is scored</h2><p>A fact is solid when its last three answers were right and it usually takes under 4 seconds, or under 8 seconds if either number is above 12. A wrong answer more than doubles how often that fact comes up. A quick right answer cuts it by 40%.</p></div>
+<div class="grp"><h2>Move progress to another device</h2><p>Progress is saved only in this browser. Copy the code here, send it to the other device, paste it into this same box there and press Load.</p>
+<label for="code">Progress code</label><textarea id="code" spellcheck="false" autocomplete="off"></textarea>
+<div class="row"><button id="copy">Copy code</button><button id="load">Load code</button><button id="reset">Erase all progress</button></div><p id="msg" role="status"></p></div>
+</main>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const int=(v,lo,hi,d)=>Number.isFinite(+v)?Math.min(hi,Math.max(lo,Math.round(+v))):d;
+
+/* ---- storage: the only part to change if progress ever moves to a server ---- */
+const KEY='space-cricket-v1';
+const Store={ok:true,
+ read(){try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}},
+ write(o){try{localStorage.setItem(KEY,JSON.stringify(o));this.ok=true}catch{this.ok=false}}};
+// Rebuilds saved data from known fields only, so a bad or edited code can't break the page.
+function clean(o){
+ o=o&&typeof o=='object'?o:{};const s=o.set||{},out={v:1,set:{max:int(s.max,2,30,12),tabs:null,len:int(s.len,5,100,20),sound:s.sound!==false},facts:{},log:[],best:{},runs:int(o.runs,0,1e9,0),stars:int(o.stars,0,1e9,0),day:/^\d{4}-\d\d-\d\d$/.test(o.day)?o.day:'',days:int(o.days,0,1e5,0)};
+ if(Array.isArray(s.tabs)){const t=[...new Set(s.tabs.map(x=>int(x,1,30,1)))].filter(x=>x<=out.set.max).sort((a,b)=>a-b);if(t.length)out.set.tabs=t}
+ for(const [k,f] of Object.entries(o.facts||{}))if(/^\d{1,2}-\d{1,2}$/.test(k)&&f)out.facts[k]={n:int(f.n,0,1e6,0),c:int(f.c,0,1e6,0),ms:int(f.ms,0,60000,0),w:Math.min(9,Math.max(.2,+f.w||1)),r:String(f.r||'').replace(/[^01]/g,'').slice(-5)};
+ for(const g of Array.isArray(o.log)?o.log.slice(-20):[])if(g&&NAMES[g.m])out.log.push({m:g.m,t:int(g.t,0,9e15,0),n:int(g.n,0,1e5,0),c:int(g.c,0,1e5,0),runs:int(g.runs,0,1e6,0),max:int(g.max,2,30,12)});
+ for(const [k,v] of Object.entries(o.best||{}))if(/^[\d:,]{1,120}$/.test(k))out.best[k]=int(v,0,1e6,0);
+ return out}
+const NAMES={nets:'Nets',power:'Power play',test:'Test match'};
+let S=clean(Store.read());const save=()=>{Store.write(S);$('nosave').hidden=Store.ok};
+
+/* ---- facts and adaptive picking ---- */
+const target=(a,b)=>Math.max(a,b)>12?8000:4000;
+function pool(){const {max,tabs}=S.set,p=[];for(let a=1;a<=max;a++)for(let b=a;b<=max;b++)if(!tabs||tabs.includes(a)||tabs.includes(b))p.push(a+'-'+b);return p}
+const pair=k=>k.split('-').map(Number);
+const weight=k=>S.facts[k]?S.facts[k].w:pair(k).some(x=>x==1||x==10)?.3:1;
+function status(k){const f=S.facts[k];if(!f||!f.n)return'';const [a,b]=pair(k),bad=f.r.split('0').length-1;
+ if(f.r.endsWith('0')||bad>1)return'weak';return f.r.length>2&&f.r.slice(-3)=='111'&&f.ms<=target(a,b)?'solid':'slow'}
+function record(k,ok,ms){const f=S.facts[k]||={n:0,c:0,ms:0,w:weight(k),r:''},[a,b]=pair(k);f.n++;f.r=(f.r+(ok?1:0)).slice(-5);
+ if(ok){f.c++;f.ms=Math.round(f.ms?f.ms*.6+ms*.4:ms);f.w=Math.max(.2,f.w*(ms<=target(a,b)?.6:.9))}else f.w=Math.min(9,f.w*2+1)}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function pick(){
+ if(G.m=='test'){if(!G.deck.length)G.deck=shuffle([...G.pool]);return G.deck.pop()}
+ const due=G.retry.find(r=>r.at<=G.n);if(due){G.retry.splice(G.retry.indexOf(due),1);return due.k}
+ const recent=G.seen.slice(-Math.min(4,G.pool.length-1)||G.seen.length),c=G.pool.filter(k=>!recent.includes(k));
+ let x=Math.random()*c.reduce((s,k)=>s+weight(k),0);for(const k of c)if((x-=weight(k))<=0)return k;return c[c.length-1]}
+
+/* ---- sound and scene ---- */
+let ac;function snd(f,to,d,type='triangle'){if(!S.set.sound)return;try{ac||=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}catch{}}
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+$('stars').innerHTML=Array.from({length:90},()=>`<circle cx="${(rnd()*800).toFixed()}" cy="${(rnd()*620-300).toFixed()}" r="${(rnd()*1.8+.6).toFixed(1)}" opacity="${(rnd()*.6+.4).toFixed(2)}"/>`).join('');
+const ball=$('ball'),at=(x,y)=>`translate(${x}px,${y}px)`;
+$('bat').style.transformOrigin='8px -90px';$('arm').style.transformOrigin='-28px -62px';
+const stumps=[...document.querySelectorAll('.st')];
+const mv=(el,k,o)=>still?null:el.animate(k,{fill:'forwards',easing:'ease-out',...o});
+function clearFx(){for(const e of [ball,$('bat'),$('arm'),...stumps])e.getAnimations().forEach(a=>a.cancel())}
+function bowl(){clearFx();ball.style.transform=at(392,392);mv($('arm'),[{transform:'rotate(0)'},{transform:'rotate(-150deg)'},{transform:'rotate(0)'}],{duration:450});mv(ball,[{transform:at(484,370)},{transform:at(430,340)},{transform:at(392,392)}],{duration:450,easing:'linear'})}
+function hit(r){snd(r==6?520:360,r==6?1300:760,.22);mv($('bat'),[{transform:'rotate(0)'},{transform:'rotate(-125deg)'},{transform:'rotate(0)'}],{duration:480});
+ const e={6:[760,-260],4:[900,400],2:[640,300],1:[540,430]}[r];mv(ball,[{transform:at(392,392)},{transform:at(...e)}],{duration:650,delay:90})}
+function out(){snd(220,70,.35,'square');mv(ball,[{transform:at(392,392)},{transform:at(232,425)}],{duration:220,easing:'linear'});stumps.forEach((s,i)=>{s.style.transformOrigin=(-10+i*11)+'px 0px';mv(s,[{transform:'rotate(0)'},{transform:`translate(${-14+i*4}px,-6px) rotate(${-52+i*30}deg)`}],{duration:320,delay:200})})}
+
+/* ---- game ---- */
+let G=null,tm=0;
+const bestKey=()=>S.set.max+':'+(S.set.tabs||[]).join();
+function start(m,only){const p=only||pool();G={m,only,pool:p,deck:[],retry:[],seen:[],n:0,c:0,runs:0,row:0,out:0,miss:[],ms:60000,max:S.set.max,len:S.set.len,on:false,last:performance.now()};show('play');next()}
+function next(){clearTimeout(tm);if(!G)return;if(G.m=='test'&&G.n>=G.len)return finish();
+ const k=pick(),[a,b]=pair(k),sw=Math.random()<.5;G.q={k,a:sw?b:a,b:sw?a:b,ms:0};G.seen.push(k);G.txt='';G.on=true;G.wait=false;G.last=performance.now();
+ $('sum').textContent=`${G.q.a} × ${G.q.b}`;$('say').textContent='';$('go').textContent='Hit';bowl();draw()}
+function draw(){$('ans').textContent=G.txt;$('score').textContent=`${G.runs} for ${G.out}`;
+ $('left').textContent=G.m=='power'?Math.ceil(G.ms/1000)+' s':G.m=='test'?`${Math.min(G.n+(G.on?1:0),G.len)} of ${G.len}`:`${G.row} in a row`;
+ $('clock').hidden=G.m!='power';$('clock').firstChild.style.width=G.ms/600+'%'}
+function tick(){if(!G)return;const t=performance.now(),d=Math.min(500,t-G.last);G.last=t;if(!G.on||document.hidden)return;G.q.ms+=d;if(G.m=='power'){G.ms=Math.max(0,G.ms-d);draw();if(!G.ms)finish()}}
+setInterval(tick,100);
+function press(x){if(!G)return;if(!G.on){if(G.wait&&x=='go')next();return}
+ if(x=='del')G.txt=G.txt.slice(0,-1);else if(x=='go')return G.txt&&submit();else if(G.txt.length<3)G.txt=(G.txt=='0'?'':G.txt)+x;draw()}
+function submit(){tick();if(!G||!G.on)return;const q=G.q,said=+G.txt,ok=said===q.a*q.b,T=target(q.a,q.b);G.on=false;G.n++;record(q.k,ok,q.ms);
+ if(ok){G.c++;G.row++;const r=G.m=='power'?(q.ms<=T?6:q.ms<=T*1.75?4:q.ms<=T*3?2:1):G.row%5?4:6;G.runs+=r;hit(r);$('say').textContent={6:'Six!',4:'Four!',2:'Two runs',1:'One run'}[r];tm=setTimeout(next,750)}
+ else{G.row=0;G.out++;G.miss.push({...q,said});if(G.m!='test')G.retry.push({k:q.k,at:G.n+3});out();$('say').textContent=`Out! It's ${q.a*q.b}`;
+  if(G.m=='nets'){G.wait=true;$('go').textContent='Next'}else tm=setTimeout(next,1900)}
+ save();draw()}
+const ymd=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-');
+function bank(full){clearTimeout(tm);const g=G;G=null;if(!g||!g.n)return null;const acc=g.c/g.n;g.stars=g.n<5?0:acc>=.95?3:acc>=.8?2:acc>=.5?1:0;
+ S.runs+=g.runs;S.stars+=g.stars;S.log.push({m:g.m,t:Date.now(),n:g.n,c:g.c,runs:g.runs,max:g.max});S.log=S.log.slice(-20);
+ const d=new Date(),y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);if(S.day!=ymd(d)){S.days=S.day==ymd(y)?S.days+1:1;S.day=ymd(d)}
+ if(full&&g.m=='power'&&!g.only&&g.runs>(S.best[bestKey()]||0)){S.best[bestKey()]=g.runs;g.pb=true}save();return g}
+let lastGame=null;
+function finish(full=true){const g=bank(full);if(!g)return show('home');lastGame=g;
+ $('rt').textContent=g.pb?'New best score!':NAMES[g.m]+' finished';$('big').textContent=g.runs+(g.runs==1?' run':' runs');$('rs').textContent=`${g.c} of ${g.n} right (${Math.round(g.c/g.n*100)}%)`;
+ $('rst').innerHTML=[1,2,3].map(i=>`<svg class="star ${i<=g.stars?'on':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 18.100l-6.600 3.700 1.500-7.400L1.300 9.300l7.500-.9z"/></svg>`).join('');$('rst').setAttribute('aria-label',g.stars+' of 3 stars');
+ $('missBox').hidden=!g.miss.length;$('miss').innerHTML=g.miss.map(q=>`<li>${q.a} × ${q.b} = ${q.a*q.b}<small>You said ${q.said}</small></li>`).join('');show('result')}
+
+/* ---- screens ---- */
+function show(v,push=true){if(v!='play'&&G)bank(false);app.dataset.view=v;for(const i of ['home','result','progress'])$(i).hidden=i!=v;$('pad').hidden=$('board').hidden=v!='play';$('title').hidden=v!='home';
+ if(v=='home'){clearFx();home()}if(v=='progress')prog();if(push&&location.hash.slice(1)!=v)location.hash=v;scrollTo(0,0)}
+addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'home';if(v!=app.dataset.view)show(v=='progress'?v:'home',v!='home'&&v!='progress')});
+const chip=(l,on,d)=>`<button class="chip" aria-pressed="${!!on}" data-v="${d}">${l}</button>`;
+function home(){const s=S.set,n=pool().length,b=S.best[bestKey()];
+ $('tot').textContent=S.runs?`${S.runs.toLocaleString('en-GB')} career runs, ${S.stars} ${S.stars==1?'star':'stars'}, ${S.days} ${S.days==1?'day':'days'} in a row`:'Pick a game and take guard.';
+ $('pb').textContent='60 seconds. Faster answers score more runs.'+(b?` Best: ${b}.`:'');$('tl').textContent=`${s.len} questions, then a report.`;
+ $('maxes').innerHTML=[10,12,15,20].map(x=>chip(`${x} × ${x}`,x==s.max,x)).join('')+`<span style="white-space:nowrap"><label for="custom">or up to </label><input id="custom" type="number" inputmode="numeric" min="2" max="30" value="${s.max}"></span>`;
+ $('tabs').innerHTML=chip('All',!s.tabs,0)+Array.from({length:s.max},(_,i)=>chip(i+1,s.tabs?.includes(i+1),i+1)).join('');
+ $('count').textContent=`${n} different facts, each up to × ${s.max}`;$('lens').innerHTML=[10,20,30,50].map(x=>chip(x,x==s.len,x)).join('');$('snd').textContent=s.sound?'Sound is on':'Sound is off'}
+const setMax=n=>{S.set.max=n;if(S.set.tabs){S.set.tabs=S.set.tabs.filter(t=>t<=n);if(!S.set.tabs.length)S.set.tabs=null}save();home()};
+const onChip=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){const v=b.dataset.v;f(+v);document.querySelector(`#${id} [data-v="${v}"]`)?.focus({preventScroll:true})}});
+onChip('maxes',setMax);$('maxes').addEventListener('change',e=>{if(e.target.id=='custom')setMax(int(e.target.value||12,2,30,12))});
+onChip('tabs',n=>{let t=S.set.tabs||[];if(!n)t=[];else t=t.includes(n)?t.filter(x=>x!=n):[...t,n].sort((a,b)=>a-b);S.set.tabs=t.length?t:null;save();home()});
+onChip('lens',n=>{S.set.len=n;save();home()});
+$('snd').onclick=()=>{S.set.sound=!S.set.sound;save();home();snd(400,800,.2)};
+$('modes').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.m)};
+$('toProg').onclick=()=>show('progress');$('home2').onclick=$('home3').onclick=()=>show('home');$('again').onclick=()=>start(lastGame.m,lastGame.only);$('quit').onclick=()=>finish(false);
+$('pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')+'<button data-k="del" id="del">Delete</button><button data-k="0">0</button><button data-k="go" id="go">Hit</button>';
+$('pad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();press(b.dataset.k)}});
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0)press(b.dataset.k)});
+addEventListener('keydown',e=>{if(!G||e.ctrlKey||e.metaKey)return;const k=/^\d$/.test(e.key)?e.key:e.key=='Backspace'?'del':e.key=='Enter'?'go':'';if(k&&!(k=='go'&&e.target.closest?.('button'))){e.preventDefault();press(k)}});
+
+const LABEL={weak:'Needs work',slow:'Slow or still learning',solid:'Solid','':'Not tried'};
+function hardest(){return Object.keys(S.facts).filter(k=>['weak','slow'].includes(status(k))&&pair(k)[1]<=S.set.max).sort((a,b)=>S.facts[b].w-S.facts[a].w).slice(0,8)}
+const info=k=>{const f=S.facts[k];return f?`${f.c} of ${f.n} right${f.ms?`, usually ${(f.ms/1000).toFixed(1)}\u00a0s`:''}`:'Not tried yet'};
+function prog(){const n=S.set.max,ks=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b),cnt={weak:0,slow:0,solid:0,'':0};
+ for(let a=1;a<=n;a++)for(let b=a;b<=n;b++)cnt[status(a+'-'+b)]++;
+ $('key').innerHTML=['solid','slow','weak',''].map(s=>`<span><i class="k ${s}"></i>${LABEL[s]}: ${cnt[s]}</span>`).join(' ');
+ let h='<span>×</span>';for(let b=1;b<=n;b++)h+=`<span>${b}</span>`;for(let a=1;a<=n;a++){h+=`<span>${a}</span>`;for(let b=1;b<=n;b++){const k=ks(a,b),s=status(k);h+=`<button class="${s}" data-k="${k}" aria-label="${a} times ${b}, ${LABEL[s]}"></button>`}}
+ $('heat').style.gridTemplateColumns=`repeat(${n+1},minmax(0,1fr))`;$('heat').innerHTML=h;
+ const w=hardest();$('hardBox').hidden=!w.length;$('hard').innerHTML=w.map(k=>`<li>${k.replace('-',' × ')} = ${pair(k)[0]*pair(k)[1]}<small>${info(k)}</small></li>`).join('');
+ $('log').innerHTML=S.log.length?[...S.log].reverse().map(g=>`<li>${NAMES[g.m]}: ${g.runs} runs<small>${g.c} of ${g.n} right, up to ${g.max}\u00a0×\u00a0${g.max}<br>${new Date(g.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small></li>`).join(''):'<li>No games yet</li>';
+ $('code').value='SC1.'+btoa(JSON.stringify(S));$('reset').textContent='Erase all progress';armed=0}
+$('heat').onclick=e=>{const k=e.target.dataset.k;if(k){const [a,b]=pair(k);$('detail').textContent=`${a} × ${b} = ${a*b}. ${info(k)}.`}};
+$('drill').onclick=()=>start('nets',hardest());
+let armed=0;const say=t=>$('msg').textContent=t;
+$('copy').onclick=async()=>{const c=$('code');c.value='SC1.'+btoa(JSON.stringify(S));try{await navigator.clipboard.writeText(c.value);say('Copied.')}catch{c.focus();c.select();say('The code is selected. Use your device\'s copy command.')}};
+$('load').onclick=()=>{try{const t=$('code').value.replace(/\s/g,'');if(!t.startsWith('SC1.'))throw 0;const o=JSON.parse(atob(t.slice(4)));if(o.v!==1)throw 0;S=clean(o);save();prog();say('Loaded. This device now has the progress from that code.')}catch{say('That code isn\'t complete. Copy the whole thing, starting with SC1, and try again. Nothing was changed.')}};
+$('reset').onclick=()=>{if(!armed){armed=1;$('reset').textContent='Tap again to erase everything';return}const set=S.set;S=clean({set});save();prog();say('Progress erased. Table settings were kept.')};
+save();show(location.hash=='#progress'?'progress':'home',false);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
